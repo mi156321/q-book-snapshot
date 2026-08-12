@@ -2,7 +2,11 @@
 
 A kdb+/q point-in-time book valuation script. Loads trade positions and
 credit/rate curve ticks from CSV, then computes a mark-to-market snapshot
-of the book as of any given timestamp using an as-of join.
+of the book as of any given timestamp using an as-of join. This is the
+downstream half of a pipeline; see
+[cpp-feed-handler](https://github.com/mi156321/cpp-feed-handler) for the
+upstream C++ feed handler that normalizes raw exchange data into the
+`curves.csv` schema this script reads.
 
 ## Files
 
