@@ -1,6 +1,6 @@
 # bookSnapshot
 
-A q/kdb+ point-in-time book valuation script. Loads trade positions and
+A kdb+/q point-in-time book valuation script. Loads trade positions and
 credit/rate curve ticks from CSV, then computes a mark-to-market snapshot
 of the book as of any given timestamp using an as-of join.
 
