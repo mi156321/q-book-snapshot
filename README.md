@@ -16,7 +16,13 @@ upstream C++ feed handler that normalizes raw exchange data into the
   same schema produced by the
   [cpp-feed-handler](https://github.com/mi156321/cpp-feed-handler) upstream
   C++ feed handler.
-- `bookSnapshot.q` — loads both CSVs and defines `bookSnapshot`.
+- `bookSnapshot.q` — loads both CSVs, defines `bookSnapshot`, and exports the
+  example snapshot to `snapshot.csv`.
+- `bookSnapshotAnalysis.ipynb` — Python notebook that loads `snapshot.csv` via
+  [PyKX](https://code.kx.com/pykx/) (the KDB-X Python library) and charts
+  `mtm_value` per position. The next step downstream of `bookSnapshot.q`.
+- `requirements.txt` — Python dependencies for the notebook
+  (`pip install -r requirements.txt`).
 
 ## How it works
 
@@ -33,7 +39,10 @@ bookSnapshot:{[snapTs]
     update mtm_value: notional * rate % 100 from snap
  }
 
-bookSnapshot[2026.08.06D14:00:00.000000000]
+snapTs: 2026.08.06D14:00:00.000000000
+snap: bookSnapshot[snapTs]
+snap: update snap_ts: snapTs from snap   / stamp the as-of time for downstream consumers
+`:snapshot.csv 0: csv 0: snap             / export for the Python notebook
 ```
 
 `bookSnapshot[snapTs]`:
@@ -48,3 +57,17 @@ bookSnapshot[2026.08.06D14:00:00.000000000]
 ```sh
 q bookSnapshot.q
 ```
+
+This also writes the example snapshot to `snapshot.csv`. To analyze it in
+Python:
+
+```sh
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook bookSnapshotAnalysis.ipynb
+```
+
+`bookSnapshotAnalysis.ipynb` produces a mark-to-market-by-position chart,
+labeled with the snapshot's as-of time (`snap_ts`):
+
+![Mark-to-market value by position](img/mtm_by_position.png)

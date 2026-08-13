@@ -1,0 +1,7 @@
+CLAUDE.md
+.DS_Store
+
+# Python env / generated notebook output
+.venv/
+.ipynb_checkpoints/
+snapshot.csv

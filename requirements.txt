@@ -1,0 +1,5 @@
+pykx
+pandas
+matplotlib
+ipykernel
+notebook
